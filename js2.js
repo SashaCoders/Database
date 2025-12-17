@@ -1,33 +1,47 @@
-var jsondata = { "beer": "beerGood", "price": "photo" };
-let beer;
-let beerGood;
-let price;
-let photo;
-$("#btn").click(function () {
-    beer = $("#beer").val();
-    beer = $("#beerGood").val();
-    beer = $("#price").val();
-    beer = $("#photo").val();
-    console.log(beer);
-});
 var settings = {
-    "async": true,
-    "crossDomain": true,
-    "url": "https://mycmxs-60dd.restdb.io/rest/beer",
-    "method": "POST",
-    "headers": {
-        "content-type": "application/json",
-        "x-apikey": "693c2b381c64b979b0dde70a",
-        "cache-control": "no-cache"
+    async: true,
+    crossDomain: true,
+    url: "https://mycmxs-60dd.restdb.io/rest/beer",
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "x-apikey": "693c2b381c64b979b0dde70a"
     },
-    "processData": false,
-    "data": JSON.stringify(jsondata)
-}
+    data: null
+};
 
-$.ajax(settings).done(function (response) {
-    console.log(response);
-    post(response);
+$("#btn").click(function () {
+
+    let beer = $("#beer").val();
+    let beerGood = $("#beerGood").val();
+    let price = Number($("#price").val());
+    let photo = $("#photo").val();
+
+    let jsondata = {
+        beer: beer,
+        beerGood: beerGood,
+        photo: photo,
+        price: price
+    };
+
+    console.log(jsondata);
+
+    // 🔥 ОНОВЛЮЄМО data ПЕРЕД POST
+    settings.data = JSON.stringify(jsondata);
+
+    $.ajax(settings)
+        .done(function (response) {
+            console.log("OK:", response);
+        })
+        .fail(function (err) {
+            console.error("ERROR:", err.responseText);
+        });
+
 });
+
+
+
+
 
 function post() {
 
